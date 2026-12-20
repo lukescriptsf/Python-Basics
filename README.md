@@ -1,91 +1,90 @@
 # Python-Basics
-In this repository i'm documenting the basics of Python including Cheat-Sheets, Project creation, Isolation of Projects.
 
-# My Python Journey & Git Basics 🚀
-
-Welcome to my personal repository where I document my path of learning **Python** from the ground up, alongside the fundamental workflow of **Git and GitHub**. 
-
-Whether you are just starting out or looking for a quick reference on setting up a development environment, this repository serves as my workspace, notes, and collection of early scripts.
-
----
-
-## 🧭 About This Repository
-
-This repo is structured to track my progress as I explore core programming concepts, write scripts, and build confidence in software development. Inside, you will find:
-* Basic Python syntax and exercises.
-* Small automation scripts and practical examples.
-* Notes on setting up a clean, efficient development workflow.
-
----
-
-## 🛠️ Getting Started with Python
-
-To run the code in this repository, you'll need Python installed on your machine. Here is how to get your environment configured.
-
-### 1. Installation
-* **Windows:** Download the installer from the [official Python website](https://www.python.org/) and make sure to check the box **"Add Python to PATH"**.
-* **macOS / Linux:** Python is often pre-installed, or easily installed via your package manager (e.g., `sudo apt install python3` on Ubuntu or `brew install python` on macOS).
-
-Verify your installation by running this command in your terminal:
-```bash
-python3 --version
-```
-
-### 2. Setting Up a Virtual Environment (Recommended)
-It is best practice to isolate your project dependencies using a virtual environment. Run the following commands in your project folder:
-
-```bash
-# Create a virtual environment named 'venv'
-python3 -m venv venv
-
-# Activate the virtual environment
-# On macOS / Linux:
-source venv/bin/activate
-# On Windows (Command Prompt):
-# venv\Scripts\activate.bat
-# On Windows (PowerShell):
-# .\venv\Scripts\Activate.ps1
-```
-
----
-
-## 🐙 Understanding Git & GitHub Basics
-
-**Git** is a distributed version control system that tracks changes in your source code, while **GitHub** is a cloud-based hosting service where you can store, share, and collaborate on your repositories.
-
-### Core Git Concepts
-1. **Repository (Repo):** The project folder containing all your files and version history.
-2. **Commit:** A snapshot of your project at a specific point in time. Think of it as a save point in a video game.
-3. **Stage:** Selecting specific changes you want to include in your next commit before saving them.
-4. **Push / Pull:** Uploading your local commits to GitHub (`push`) or downloading remote changes to your computer (`pull`).
-
-### Essential Git Commands Cheat Sheet
-
-| Action | Command | Description |
-| :--- | :--- | :--- |
-| **Clone** | `git clone <url>` | Download an existing repository from GitHub to your local machine. |
-| **Status** | `git status` | Check the current state of your working directory and staged files. |
-| **Add** | `git add <filename>` or `git add .` | Stage changes to prepare them for a commit. |
-| **Commit** | `git commit -m "Your message"` | Save your staged changes with a descriptive message. |
-| **Push** | `git push origin main` | Upload your local commits to your remote repository on GitHub. |
-| **Pull** | `git pull` | Fetch and merge changes from the remote repository to your local machine. |
+Welcome to my **Python-Basics** repository!  
+This repository serves as my personal learning space for documenting Python fundamentals, project setup workflows, cheat sheets, virtual environment isolation, and practical mini-projects.
 
 ---
 
 ## 📂 Repository Structure
 
 ```text
-├── .gitignore          # Files and folders for Git to ignore (e.g., venv/)
-├── README.md           # Documentation for this repository
-└── scripts/            # Collection of Python learning scripts and exercises
-    ├── 01_basics.py
-    └── 02_control_flow.py
+Python-Basics/
+├── app/
+│   ├── app.py              # macOS menu bar productivity app (Pomodoro, water tracker, notes)
+│   ├── uhr_icon.png        # Menu bar icon for the app
+│   └── .gitignore          # Local environment exclusions
+├── Basic_Project_Setup.md  # Step-by-step guide for starting a Python project (VS Code & macOS)
+├── .gitignore              # Global Python ignore rules
+└── README.md
 ```
 
 ---
 
-## 📈 What's Next?
-* Expanding into functions, data structures, and object-oriented programming in Python.
-* Practicing branching and merging workflows in Git.
+## 🧭 What's Inside
 
-*Feel free to star ⭐ this repository if you find it helpful or are on a similar learning journey!*
+- **Project Setup & Workflow:** [`Basic_Project_Setup.md`](./Basic_Project_Setup.md) walks through creating a new Python project from scratch on macOS with VS Code, initializing Git, isolating dependencies with `venv`, generating `requirements.txt`, and pushing to GitHub.
+- **Mini-Project (`app/app.py`):** A macOS menu bar productivity app built with [`rumps`](https://github.com/jaredks/rumps) featuring:
+  - ⏱️ **Pomodoro Timer** (25-minute countdown in the menu bar with start/pause, reset, and completion notification)
+  - 💧 **Water Intake Tracker** (simple click counter + reset)
+  - 📝 **Quick Notes** (add, view, and clear notes saved locally in `meine_notizen.txt`)
+
+---
+
+## 🛠️ Getting Started with Python
+
+### 1. Check / Install Python
+- **macOS:** Python can be installed via [python.org](https://www.python.org/) or Homebrew (`brew install python`).
+- **Linux:** Install via your package manager (e.g., `sudo apt install python3`).
+- **Windows:** Download the installer from [python.org](https://www.python.org/) and check **"Add Python to PATH"**.
+
+Verify your installation:
+```bash
+python3 --version
+```
+
+### 2. Clone This Repository
+```bash
+git clone https://github.com/lukescriptsf/Python-Basics.git
+cd Python-Basics
+```
+
+### 3. Set Up a Virtual Environment (Recommended)
+Isolate dependencies per project using `venv`:
+
+```bash
+# Create a virtual environment
+python3 -m venv venv
+
+# Activate on macOS / Linux
+source venv/bin/activate
+
+# Activate on Windows (Command Prompt)
+# venv\Scripts\activate.bat
+
+# Activate on Windows (PowerShell)
+# .\venv\Scripts\Activate.ps1
+```
+
+---
+
+## 🚀 Running the Menu Bar App (`app/app.py`)
+
+> **Note:** The app uses `rumps`, which is specific to **macOS**. Run it from inside the `app/` directory so it can find `uhr_icon.png`.
+
+```bash
+cd app
+python3 -m venv venv
+source venv/bin/activate
+pip install rumps
+python3 app.py
+```
+
+---
+
+## 🎯 Learning Roadmap
+
+- [ ] **Core Concepts:** List comprehensions, generators, decorators, and error handling (`try`/`except`)
+- [ ] **Object-Oriented Programming (OOP):** Classes, inheritance, and clean code structure
+- [ ] **Working with Data:** Reading/writing JSON, CSV, and calling APIs (`requests`)
+- [ ] **Automation & Scripting:** File system operations (`pathlib`, `os`) and CLI tools (`argparse`)
+- [ ] **Environment & Tooling:** Virtual environments (`venv`), dependency management, and testing (`pytest`)
